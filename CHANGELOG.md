@@ -6,8 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.4.0]
 ### Changed
-- Nullable parameters are declared with an explicit `?Type`, so PHP 8.4 no longer reports
-  "Implicitly marking parameter as nullable is deprecated" when the library is loaded
+- Nullable parameters are declared with an explicit `?Type`, so PHP 8.4 no longer reports "Implicitly marking parameter as nullable is deprecated" when the library is loaded
 
 ### Removed
 - Support for PHP 7.0, as explicit nullable types need PHP 7.1
