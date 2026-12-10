@@ -10,14 +10,14 @@ use RecursiveIteratorIterator;
 
 class SourceCompilationTest extends TestCase
 {
-    public function testSourceFilesCompileWithoutDeprecations()
+    public function testSourceFilesCompileWithoutDeprecations(): void
     {
         $sourceFilePaths = $this->findSourceFilePaths();
         $this->assertNotEmpty($sourceFilePaths);
 
         $deprecations = [];
         foreach ($sourceFilePaths as $sourceFilePath) {
-            $deprecations = array_merge($deprecations, preg_grep('/Deprecated/', $this->lint($sourceFilePath)));
+            $deprecations = array_merge($deprecations, preg_grep('/^Deprecated: /', $this->lint($sourceFilePath)));
         }
 
         $this->assertSame([], $deprecations);
@@ -43,7 +43,7 @@ class SourceCompilationTest extends TestCase
     {
         exec(
             sprintf(
-                '%s -d error_reporting=-1 -d display_errors=1 -l %s 2>&1',
+                '%s -n -d error_reporting=-1 -d display_errors=1 -d log_errors=0 -l %s 2>&1',
                 escapeshellarg(PHP_BINARY),
                 escapeshellarg($path)
             ),
